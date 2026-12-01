@@ -82,7 +82,7 @@ export default async function ClinicPage({ params }: Props) {
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
   // The price list: every repair record, in the order editors added them.
-  const repairs = (await payload.find({ collection: 'repairs', sort: 'createdAt', depth: 0, limit: 50 })).docs
+  const repairs = (await payload.find({ collection: 'repairs', sort: 'createdAt', depth: 0, limit: 50})).docs
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
   // The place, from the Site facts global (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
